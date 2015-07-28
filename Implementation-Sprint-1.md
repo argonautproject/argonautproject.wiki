@@ -1,4 +1,4 @@
-# Sprint 1: Demographics & Documents
+# Demographics & Documents
 
 ## Overview: FHIR API Calls
 
