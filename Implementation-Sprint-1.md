@@ -13,7 +13,7 @@ We'll focus on the basics, beginning with **two FHIR API calls** that every part
  * `class` high-level category ([see below](#notes) for details)
  * `created` creation date
 
-Until publication of FHIR DSTU2 (~September), all **Argonaut Implementation efforts will use the [May 2015 DSTU2 Preview](http://hl7.org/fhir/2015May/index.html)**. We will not track ongoing change leading up to the final publication of DSTU2, to avoid a moving target.
+Until publication of FHIR DSTU2 (~September), all **Argonaut Implementation efforts will use the [May 2015 DSTU2 Preview](http://hl7.org/fhir/2015May/index.html)**. We will not track the flurry of (mostly minor) changes leading up to the final publication of DSTU2, to avoid a moving target.
 
 ## Overview: Authorization 
 
