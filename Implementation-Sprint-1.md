@@ -65,7 +65,7 @@ This security token will be in the form of an OAuth bearer token, and will be pr
 
  - [ ] A server has exposed valid FHIR Patient resources via `GET /Patient/{id}`. These resources should be valid according to the [DAF Patient profile](http://hl7.org/fhir/2015May/patient-daf.html), which includes extensions for race and ethnicity.
 
- - [ ] A server has exposed valid FHIR DocumentReference resources via GET /Patient/{id}/DocumentReference, supporting at least two search parameters ("class" and "created"). These resources include document content, either by:
+ - [ ] A server has exposed valid FHIR DocumentReference resources via `GET /Patient/{id}/DocumentReference`, supporting at least two search parameters ("class" and "created"). These resources include document content, either by:
    * `DocumentReference.content.data` (base64 encoded) or by
    * `DocumentReference.content.url` (with data appropriately exposed for retrieval via HTTP `GET`)
 
