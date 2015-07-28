@@ -6,9 +6,9 @@ Welcome to Argonaut's first implementation sprint!
 
 We'll focus on the basics, beginning with **two FHIR API calls** that every participating server should expose, and every participating client should invoke:
 
-**`GET /Patient/{id}`** Retrieve a patient's basic demographics and identifiers. Think of this as the "Hello world" of FHIR.  This query assumes that the client knows the unique ID of the patient whose data are held by the system:
+**`GET /Patient/{id}`** Retrieve a patient's basic demographics and identifiers, given a unique patient id. Think of this as the "Hello world" of FHIR.  
 
-**`GET /Patient/{id}/DocumentReference?class={}&created={}`** Search for available documents about a patient, with optional search parameters specifying:
+**`GET /Patient/{id}/DocumentReference?class={}&created={}`** Search for available documents about a patient, given a unique patient id. Optional search parameters can filter results on:
 
  * `class` high-level category ([see below](#notes) for details)
  * `created` creation date
@@ -23,7 +23,7 @@ So for this first sprint, each server will publish its FHIR endpoint URL along w
 
     Authorization: Bearer {server-specific-token-here}
 
-This security token will be in the form of an OAuth bearer token, and will be presented just like an OAuth bearer token, but clients won't go through the OAuth dance to obtain it, and servers won't need to support  the OAuth approval dance quite yet.
+This security token will be in the form of an OAuth bearer token, and will be presented just like an OAuth bearer token, but clients won't go through the OAuth dance to obtain it, and servers won't need to support the OAuth approval dance quite yet.
 
 **This is a first step** toward what we'll tackle in later sprints: a full-on OAuth 2.0 implementation. (Of course,  if you're looking to dive in early to Argonaut's [SMART on FHIR OAuth profile](http://fhir-docs.smarthealthit.org/argonaut-dev/authorization/), we'll be happy to provide support!)
 
@@ -44,27 +44,26 @@ This security token will be in the form of an OAuth bearer token, and will be pr
 
 ## Success Criteria for Clients
 
- - [ ] A client developer has published client details (see above) to the [Sprint 1 spreadsheet](https://docs.google.com/spreadsheets/d/10kczyW4cTStPm1CuRAZVNb9WSgbAAZVoG3DNZuj2uyo/edit#gid=0).
+ - [ ] A client developer has published client details (see above) to the [spreadsheet](https://docs.google.com/spreadsheets/d/10kczyW4cTStPm1CuRAZVNb9WSgbAAZVoG3DNZuj2uyo/edit#gid=0).
 
- - [ ] A client developer has viewed the Sprint 1 spreadsheet to obtain configuration details for any server.
+ - [ ] A client developer has viewed the spreadsheet to obtain configuration details for all servers.
 
- - [ ] A client is configured to talk to each server with a pre-specified authorization token from the 
-spreadsheet.
+ - [ ] A client is configured to query to a server using a pre-specified authorization token.
 
- - [ ] A client has connected to a server and fetched patient demographics via GET/Patient/{id}.
+ - [ ] A client has connected to a server and fetched patient demographics via `GET /Patient/{id}`.
 
- - [ ] A client has connected to a server and searched  for available documents associated with a specified patient.
+ - [ ] A client has connected to a server and searched for available documents associated with a specified patient via `GET /Patient/{id}/DocumentReference`.
 
- - [ ] After retrieving a DocumentReference, a client has obtained the document itself either by
+ - [ ] After retrieving a DocumentReference, a client has obtained the underlying document either by
   
    * Decoding the `DocumentReference.content.data` (base64 decode) or by
    * Dereferencing the `DocumentReference.content.url` (HTTP GET). 
 
 ## Success Criteria for Servers
 
- - [ ] A server developer has published server details (see above) to the [Sprint 1 spreadsheet](https://docs.google.com/spreadsheets/d/10kczyW4cTStPm1CuRAZVNb9WSgbAAZVoG3DNZuj2uyo/edit#gid=0).
+ - [ ] A server developer has published server details (see above) to the [spreadsheet](https://docs.google.com/spreadsheets/d/10kczyW4cTStPm1CuRAZVNb9WSgbAAZVoG3DNZuj2uyo/edit#gid=0).
 
- - [ ] A server has exposed valid FHIR Patient resources via GET/Patient/{id}. These resources should be valid according to the [DAF Patient profile](http://hl7.org/fhir/2015May/patient-daf.html), which includes extensions for race and ethnicity.
+ - [ ] A server has exposed valid FHIR Patient resources via `GET /Patient/{id}`. These resources should be valid according to the [DAF Patient profile](http://hl7.org/fhir/2015May/patient-daf.html), which includes extensions for race and ethnicity.
 
  - [ ] A server has exposed valid FHIR DocumentReference resources via GET /Patient/{id}/DocumentReference, supporting at least two search parameters ("class" and "created"). These resources include document content, either by:
    * `DocumentReference.content.data` (base64 encoded) or by
