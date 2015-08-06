@@ -1,1 +1,2 @@
-Welcome to the argonautproject wiki!
+### Moved to:
+https://github.com/argonautproject/implementation-program/wiki
